@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PageForge — Website Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2850355877461307" crossorigin="anonymous"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#1a1d27;--bg2:#22263a;--bg3:#2a2e42;--bg4:#333750;
+  --text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;
+  --accent:#10b981;--accent2:#059669;--accent-glow:rgba(16,185,129,.15);
+  --danger:#ef4444;--warning:#f59e0b;--info:#3b82f6;
+  --border:#2e3348;--border2:#3d4260;
+  --canvas-bg:#ffffff;
+  --radius:8px;--radius-lg:12px;
+  --sidebar-w:250px;--props-w:280px;--topbar-h:52px;
+  --transition:all .2s ease;
+}
+html,body{height:100%;overflow:hidden;font-family:'Inter',sans-serif;background:var(--bg);color:var(--text)}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;background:var(--bg3);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:7px 10px;font-size:13px;width:100%;outline:none;transition:var(--transition)}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-glow)}
+textarea{resize:vertical;min-height:60px}
+select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--border2)}
+label{display:block;font-size:11px;font-weight:600;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+
+/* MOBILE BLOCK */
+.mobile-block{display:none;position:fixed;inset:0;background:var(--bg);z-index:99999;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px}
+.mobile-block h2{font-size:24px;margin-bottom:12px;color:var(--accent)}
+.mobile-block p{color:var(--text2);max-width:320px;line-height:1.6}
+@media(max-width:900px){.mobile-block{display:flex !important}.app{display:none !important}}
+
+/* APP LAYOUT */
+.app{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+
+/* TOPBAR */
+.topbar{height:var(--topbar-h);background:var(--bg);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 16px;gap:12px;z-index:100;flex-shrink:0}
+.topbar-logo{font-size:18px;font-weight:800;color:var(--accent);letter-spacing:-.5px;display:flex;align-items:center;gap:6px;margin-right:8px}
+.topbar-logo svg{width:22px;height:22px}
+.topbar-sep{width:1px;height:28px;background:var(--border);margin:0 4px}
+.topbar-group{display:flex;align-items:center;gap:8px}
+.topbar-btn{padding:6px 14px;border-radius:var(--radius);font-size:13px;font-weight:500;transition:var(--transition);display:flex;align-items:center;gap:6px}
+.topbar-btn:hover{background:var(--bg3)}
+.topbar-btn.primary{background:var(--accent);color:#fff}
+.topbar-btn.primary:hover{background:var(--accent2)}
+.topbar-btn svg{width:16px;height:16px}
+.topbar-select{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:6px 28px 6px 10px;color:var(--text);font-size:13px;cursor:pointer}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.save-indicator{font-size:11px;color:var(--text3);display:flex;align-items:center;gap:4px}
+.save-indicator .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+/* MAIN AREA */
+.main{display:flex;flex:1;overflow:hidden}
+
+/* LEFT SIDEBAR */
+.sidebar-left{width:var(--sidebar-w);background:var(--bg);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;overflow:hidden;transition:width .3s ease,opacity .3s ease}
+.sidebar-left.hidden{width:0;opacity:0;pointer-events:none}
+.sidebar-title{padding:14px 16px 10px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--text2)}
+.section-library{flex:1;overflow-y:auto;padding:0 10px 10px}
+.section-item{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;margin-bottom:6px;cursor:grab;transition:var(--transition);display:flex;align-items:center;gap:10px;user-select:none}
+.section-item:hover{border-color:var(--accent);background:var(--bg3);transform:translateX(2px)}
+.section-item:active{cursor:grabbing;opacity:.8}
+.section-item .icon{width:32px;height:32px;border-radius:6px;background:var(--accent-glow);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--accent)}
+.section-item .icon svg{width:16px;height:16px}
+.section-item .info{flex:1;min-width:0}
+.section-item .info h4{font-size:13px;font-weight:600;margin-bottom:1px}
+.section-item .info p{font-size:10px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sidebar-ad{padding:10px;border-top:1px solid var(--border);min-height:100px}
+.sidebar-ad-placeholder{background:var(--bg2);border:1px dashed var(--border);border-radius:var(--radius);padding:20px;text-align:center;font-size:10px;color:var(--text3)}
+
+/* CANVAS */
+.canvas-wrap{flex:1;overflow:auto;background:#e5e7eb;position:relative}
+.canvas-wrap.preview-mode{background:#fff}
+.canvas{max-width:960px;min-height:100%;margin:0 auto;background:var(--canvas-bg);box-shadow:0 0 40px rgba(0,0,0,.08);position:relative}
+.canvas-wrap.preview-mode .canvas{max-width:100%;box-shadow:none}
+.canvas-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:400px;color:#94a3b8;text-align:center;padding:40px}
+.canvas-empty svg{width:48px;height:48px;margin-bottom:16px;opacity:.4}
+.canvas-empty h3{font-size:18px;margin-bottom:8px;color:#64748b}
+.canvas-empty p{font-size:14px;color:#94a3b8}
+.drop-zone{min-height:60px;border:2px dashed transparent;transition:var(--transition);position:relative}
+.drop-zone.drag-over{border-color:var(--accent);background:rgba(16,185,129,.05)}
+.drop-zone.drag-over::after{content:'Drop section here';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:13px;font-weight:600;background:rgba(16,185,129,.08);border-radius:var(--radius)}
+
+/* CANVAS SECTIONS */
+.canvas-section{position:relative;cursor:pointer;transition:box-shadow .2s ease}
+.canvas-section:hover{box-shadow:inset 0 0 0 2px rgba(16,185,129,.3)}
+.canvas-section.selected{box-shadow:inset 0 0 0 2px var(--accent)}
+.section-controls{position:absolute;top:8px;right:8px;display:none;gap:4px;z-index:10}
+.canvas-section.selected .section-controls,.canvas-section:hover .section-controls{display:flex}
+.section-controls button{width:28px;height:28px;border-radius:6px;background:var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center;transition:var(--transition);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.section-controls button:hover{background:var(--accent);color:#fff}
+.section-controls button.delete-btn:hover{background:var(--danger)}
+.section-controls button svg{width:14px;height:14px}
+.section-label{position:absolute;top:8px;left:8px;background:var(--bg);color:var(--accent);font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;display:none;z-index:10;text-transform:uppercase;letter-spacing:.5px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.canvas-section.selected .section-label,.canvas-section:hover .section-label{display:block}
+
+/* RIGHT SIDEBAR */
+.sidebar-right{width:var(--props-w);background:var(--bg);border-left:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;overflow:hidden;transition:width .3s ease,opacity .3s ease}
+.sidebar-right.hidden{width:0;opacity:0;pointer-events:none}
+.props-header{padding:14px 16px 10px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:between}
+.props-header h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text2)}
+.props-body{flex:1;overflow-y:auto;padding:12px 14px}
+.props-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;color:var(--text3);padding:20px}
+.props-empty svg{width:40px;height:40px;margin-bottom:12px;opacity:.3}
+.props-empty p{font-size:13px;line-height:1.5}
+.prop-group{margin-bottom:16px}
+.prop-group label{margin-bottom:5px}
+.prop-row{display:flex;gap:8px;margin-bottom:8px}
+.prop-row>*{flex:1}
+.color-input-wrap{display:flex;gap:6px;align-items:center}
+.color-input-wrap input[type="color"]{width:32px;height:32px;padding:2px;border-radius:6px;cursor:pointer;flex-shrink:0}
+.color-input-wrap input[type="text"]{flex:1}
+.prop-divider{height:1px;background:var(--border);margin:16px 0}
+
+/* PREVIEW MODE */
+.preview-mode .sidebar-left,.preview-mode .sidebar-right{width:0;opacity:0;pointer-events:none;border:none}
+.preview-mode .canvas{max-width:100%}
+
+/* EXPORT MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.modal-overlay.active{opacity:1;pointer-events:auto}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);width:480px;max-width:90vw;padding:28px;transform:translateY(20px);transition:transform .3s ease}
+.modal-overlay.active .modal{transform:translateY(0)}
+.modal h2{font-size:20px;font-weight:700;margin-bottom:6px}
+.modal p{color:var(--text2);font-size:14px;margin-bottom:20px;line-height:1.5}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.modal-actions button{padding:8px 20px;border-radius:var(--radius);font-size:14px;font-weight:600;transition:var(--transition)}
+.modal-actions .cancel{background:var(--bg3);color:var(--text2)}
+.modal-actions .cancel:hover{background:var(--bg4)}
+.modal-actions .confirm{background:var(--accent);color:#fff}
+.modal-actions .confirm:hover{background:var(--accent2)}
+.hosting-link{display:inline-flex;align-items:center;gap:4px;color:var(--accent);font-size:13px;text-decoration:none;margin-top:8px}
+.hosting-link:hover{text-decoration:underline}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--bg2);border:1px solid var(--border);padding:10px 20px;border-radius:var(--radius);font-size:13px;font-weight:500;box-shadow:0 8px 30px rgba(0,0,0,.3);z-index:2000;transition:transform .3s ease;display:flex;align-items:center;gap:8px}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast svg{width:16px;height:16px;color:var(--accent)}
+
+/* CANVAS SECTION CONTENT STYLES (rendered inside canvas) */
+.canvas [contenteditable]{outline:none;cursor:text}
+.canvas [contenteditable]:focus{box-shadow:inset 0 0 0 1px rgba(16,185,129,.5);border-radius:4px}
+</style>
+</head>
+<body>
+
+<div class="mobile-block">
+  <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+  <h2>Desktop Only</h2>
+  <p>PageForge works best on desktop screens. Please switch to a computer for the full builder experience.</p>
+</div>
+
+<div class="app" id="app">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      PageForge
+    </div>
+    <div class="topbar-sep"></div>
+    <div class="topbar-group">
+      <select class="topbar-select" id="templateSelect" title="Load a template">
+        <option value="">Load Template...</option>
+        <option value="startup">Startup</option>
+        <option value="portfolio">Portfolio</option>
+        <option value="restaurant">Restaurant</option>
+        <option value="comingsoon">Coming Soon</option>
+        <option value="blog">Blog</option>
+        <option value="productlaunch">Product Launch</option>
+      </select>
+      <button class="topbar-btn" id="newProjectBtn" title="Start a new project">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/></svg>
+        New
+      </button>
+    </div>
+    <div class="topbar-right">
+      <div class="save-indicator" id="saveIndicator"><span class="dot"></span> Saved</div>
+      <button class="topbar-btn" id="previewBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        Preview
+      </button>
+      <button class="topbar-btn" id="exportBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Export
+      </button>
+      <button class="topbar-btn primary" id="saveBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Save
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main" id="mainArea">
+    <!-- LEFT SIDEBAR -->
+    <div class="sidebar-left" id="sidebarLeft">
+      <div class="sidebar-title">Sections</div>
+      <div class="section-library" id="sectionLibrary"></div>
+      <div class="sidebar-ad">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2850355877461307" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </div>
+
+    <!-- CANVAS -->
+    <div class="canvas-wrap" id="canvasWrap">
+      <div class="canvas" id="canvas"></div>
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <div class="sidebar-right" id="sidebarRight">
+      <div class="props-header"><h3>Properties</h3></div>
+      <div class="props-body" id="propsBody">
+        <div class="props-empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          <p>Select a section on the canvas to edit its properties</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPORT MODAL -->
+<div class="modal-overlay" id="exportModal">
+  <div class="modal">
+    <h2>Export Your Website</h2>
+    <p>Download a standalone HTML file with all styles included. Your site is fully responsive and ready to deploy!</p>
+    <a href="https://hostinger.com?ref=pageforge" target="_blank" rel="nofollow sponsored" class="hosting-link">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      Need hosting? Try Hostinger &rarr;
+    </a>
+    <div class="modal-actions">
+      <button class="cancel" id="exportCancel">Cancel</button>
+      <button class="confirm" id="exportConfirm">Download HTML</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span id="toastMsg">Saved!</span></div>
+
+<script>
+// ===================== SECTION DEFINITIONS =====================
+const SECTION_DEFS = {
+  hero: {
+    name: 'Hero Section', desc: 'Large heading with CTA',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M8 10h8M10 14h4"/></svg>',
+    defaults: () => ({
+      heading: 'Build Something Amazing',
+      subtitle: 'Create beautiful websites without writing a single line of code. Fast, simple, powerful.',
+      buttonText: 'Get Started',
+      buttonUrl: '#',
+      bgColor: '#0f172a',
+      textColor: '#ffffff',
+      accentColor: '#10b981',
+      bgType: 'solid',
+      gradientFrom: '#0f172a',
+      gradientTo: '#1e3a5f',
+      bgImage: '',
+      fontSize: 'large',
+      padding: 'large'
+    })
+  },
+  features: {
+    name: 'Features Grid', desc: '3-4 feature cards',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>',
+    defaults: () => ({
+      heading: 'Why Choose Us',
+      features: [
+        { icon: '\u26A1', title: 'Lightning Fast', desc: 'Optimized performance that loads in milliseconds.' },
+        { icon: '\uD83C\uDF1F', title: 'Beautiful Design', desc: 'Stunning templates crafted by professional designers.' },
+        { icon: '\uD83D\uDD12', title: 'Secure & Reliable', desc: 'Enterprise-grade security you can trust.' }
+      ],
+      bgColor: '#ffffff', textColor: '#1e293b', accentColor: '#10b981', padding: 'large'
+    })
+  },
+  about: {
+    name: 'About / Text Block', desc: 'Heading and paragraph',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>',
+    defaults: () => ({
+      heading: 'About Us',
+      text: 'We are a passionate team dedicated to making web design accessible to everyone. Our mission is to empower creators, entrepreneurs, and businesses to build their online presence without technical barriers.',
+      imageUrl: '',
+      bgColor: '#f8fafc', textColor: '#334155', accentColor: '#10b981', padding: 'large'
+    })
+  },
+  imagebanner: {
+    name: 'Image Banner', desc: 'Full-width image with text',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
+    defaults: () => ({
+      imageUrl: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&h=400&fit=crop',
+      overlayText: 'Your Vision, Our Platform',
+      overlaySubtext: 'Build the website of your dreams',
+      overlayColor: 'rgba(0,0,0,0.5)',
+      textColor: '#ffffff',
+      padding: 'large'
+    })
+  },
+  testimonials: {
+    name: 'Testimonials', desc: '3 quote cards',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>',
+    defaults: () => ({
+      heading: 'What People Say',
+      testimonials: [
+        { quote: 'PageForge transformed how we build websites. Incredibly intuitive and powerful.', name: 'Sarah Chen', role: 'CEO, TechFlow' },
+        { quote: 'The best website builder I have ever used. Our conversion rate doubled overnight.', name: 'Marcus Johnson', role: 'Marketing Director' },
+        { quote: 'Simple enough for beginners, powerful enough for professionals. Truly remarkable.', name: 'Emily Rodriguez', role: 'Freelance Designer' }
+      ],
+      bgColor: '#f1f5f9', textColor: '#334155', accentColor: '#10b981', padding: 'large'
+    })
+  },
+  pricing: {
+    name: 'Pricing', desc: '2-3 pricing cards',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>',
+    defaults: () => ({
+      heading: 'Simple Pricing',
+      plans: [
+        { name: 'Starter', price: '$9', period: '/month', features: ['1 Website','Basic Templates','Email Support','1GB Storage'], highlighted: false },
+        { name: 'Pro', price: '$29', period: '/month', features: ['10 Websites','All Templates','Priority Support','50GB Storage','Custom Domain'], highlighted: true },
+        { name: 'Enterprise', price: '$99', period: '/month', features: ['Unlimited Sites','All Templates','24/7 Support','Unlimited Storage','Custom Domain','API Access'], highlighted: false }
+      ],
+      bgColor: '#ffffff', textColor: '#1e293b', accentColor: '#10b981', padding: 'large'
+    })
+  },
+  contact: {
+    name: 'Contact Form', desc: 'Name, email, message',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>',
+    defaults: () => ({
+      heading: 'Get In Touch',
+      subtitle: 'Have a question? We would love to hear from you.',
+      bgColor: '#ffffff', textColor: '#334155', accentColor: '#10b981', padding: 'large'
+    })
+  },
+  faq: {
+    name: 'FAQ Accordion', desc: 'Expandable Q&A pairs',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+    defaults: () => ({
+      heading: 'Frequently Asked Questions',
+      items: [
+        { q: 'How do I get started?', a: 'Simply sign up for a free account and start building your website using our drag-and-drop builder.' },
+        { q: 'Can I use my own domain?', a: 'Yes! You can connect any custom domain to your PageForge website with our Pro plan and above.' },
+        { q: 'Is there a free plan?', a: 'We offer a generous free tier that lets you build and publish one website with our branding.' },
+        { q: 'Do I need coding skills?', a: 'Not at all. PageForge is designed for everyone, regardless of technical experience.' }
+      ],
+      bgColor: '#ffffff', textColor: '#334155', accentColor: '#10b981', padding: 'large'
+    })
+  },
+  gallery: {
+    name: 'Gallery', desc: 'Grid of images',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
+    defaults: () => ({
+      heading: 'Gallery',
+      images: [
+        'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&h=300&fit=crop',
+        'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=300&fit=crop',
+        'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=400&h=300&fit=crop',
+        'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=300&fit=crop',
+        'https://images.unsplash.com/photo-1559028012-481c04fa702d?w=400&h=300&fit=crop',
+        'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&h=300&fit=crop'
+      ],
+      bgColor: '#ffffff', textColor: '#1e293b', padding: 'large'
+    })
+  },
+  cta: {
+    name: 'Call to Action', desc: 'Heading, text & button',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    defaults: () => ({
+      heading: 'Ready to Get Started?',
+      text: 'Join thousands of creators who are already building amazing websites with PageForge.',
+      buttonText: 'Start Building Free',
+      buttonUrl: '#',
+      bgColor: '#0f172a', textColor: '#ffffff', accentColor: '#10b981', padding: 'large'
+    })
+  },
+  footer: {
+    name: 'Footer', desc: 'Links & copyright',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="18" rx="2"/><line x1="2" y1="15" x2="22" y2="15"/></svg>',
+    defaults: () => ({
+      brand: 'PageForge',
+      links: ['Home', 'About', 'Features', 'Pricing', 'Contact'],
+      copyright: '\u00A9 2026 PageForge. All rights reserved.',
+      bgColor: '#0f172a', textColor: '#94a3b8', accentColor: '#10b981', padding: 'medium'
+    })
+  },
+  spacer: {
+    name: 'Spacer / Divider', desc: 'Spacing or line',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="2" y1="12" x2="22" y2="12"/></svg>',
+    defaults: () => ({
+      height: 60,
+      showLine: true,
+      lineColor: '#e2e8f0',
+      bgColor: '#ffffff',
+      padding: 'small'
+    })
+  }
+};
+
+// ===================== TEMPLATES =====================
+const TEMPLATES = {
+  startup: {
+    name: 'Startup',
+    sections: ['hero', 'features', 'about', 'testimonials', 'cta', 'footer']
+  },
+  portfolio: {
+    name: 'Portfolio',
+    sections: ['hero', 'gallery', 'about', 'contact', 'footer'],
+    overrides: {
+      0: { heading: 'Hi, I\'m Alex.', subtitle: 'A creative designer & developer crafting digital experiences.', bgColor: '#1e1b4b', gradientFrom: '#1e1b4b', gradientTo: '#312e81', bgType: 'gradient' }
+    }
+  },
+  restaurant: {
+    name: 'Restaurant',
+    sections: ['hero', 'features', 'gallery', 'contact', 'footer'],
+    overrides: {
+      0: { heading: 'La Maison Belle', subtitle: 'Fine dining with a modern twist. Reserve your table today.', bgColor: '#1c1917', buttonText: 'View Menu', bgImage: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=600&fit=crop', bgType: 'image' },
+      1: { heading: 'Our Specialties', features: [
+        { icon: '\uD83C\uDF77', title: 'Fine Wine Selection', desc: 'Curated wines from world-renowned vineyards.' },
+        { icon: '\uD83C\uDF7D\uFE0F', title: 'Chef\'s Tasting Menu', desc: 'A seven-course journey through seasonal flavors.' },
+        { icon: '\uD83C\uDF82', title: 'Private Events', desc: 'Elegant spaces for celebrations and corporate gatherings.' }
+      ]}
+    }
+  },
+  comingsoon: {
+    name: 'Coming Soon',
+    sections: ['hero', 'cta', 'footer'],
+    overrides: {
+      0: { heading: 'Something Big Is Coming', subtitle: 'We are working on something extraordinary. Stay tuned for the launch.', buttonText: 'Notify Me', bgType: 'gradient', gradientFrom: '#0f172a', gradientTo: '#581c87' },
+      1: { heading: 'Be the First to Know', text: 'Enter your email to get notified when we launch.', buttonText: 'Join Waitlist' }
+    }
+  },
+  blog: {
+    name: 'Blog',
+    sections: ['hero', 'about', 'about', 'cta', 'footer'],
+    overrides: {
+      0: { heading: 'The PageForge Blog', subtitle: 'Insights, tutorials, and stories from our team.', bgType: 'gradient', gradientFrom: '#064e3b', gradientTo: '#0f172a' },
+      1: { heading: 'Getting Started with PageForge', text: 'Building your first website has never been easier. In this guide, we walk you through the entire process — from choosing a template to publishing your site. Whether you are a complete beginner or a seasoned developer, PageForge has something for everyone.' },
+      2: { heading: 'Design Tips for Better Conversions', text: 'Great design is not just about aesthetics — it is about results. Learn how to structure your pages, choose the right colors, and write compelling copy that turns visitors into customers. These proven strategies will help you maximize your website\'s impact.' }
+    }
+  },
+  productlaunch: {
+    name: 'Product Launch',
+    sections: ['hero', 'features', 'pricing', 'testimonials', 'faq', 'cta', 'footer'],
+    overrides: {
+      0: { heading: 'The Future of Web Building', subtitle: 'Drag. Drop. Done. Build professional websites 10x faster with AI-powered tools.', bgType: 'gradient', gradientFrom: '#0f172a', gradientTo: '#1e3a5f' }
+    }
+  }
+};
+
+// ===================== APP STATE =====================
+let state = {
+  sections: [],
+  selectedId: null,
+  previewMode: false,
+  globalStyles: { font: 'Inter', primaryColor: '#10b981' }
+};
+let draggedType = null;
+let autoSaveTimer = null;
+
+// ===================== UTILITY =====================
+function uid() { return 'sec_' + Math.random().toString(36).substr(2, 9); }
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+// ===================== RENDER SECTION LIBRARY =====================
+function renderLibrary() {
+  const lib = document.getElementById('sectionLibrary');
+  lib.innerHTML = '';
+  for (const [type, def] of Object.entries(SECTION_DEFS)) {
+    const el = document.createElement('div');
+    el.className = 'section-item';
+    el.draggable = true;
+    el.dataset.type = type;
+    el.innerHTML = `<div class="icon">${def.icon}</div><div class="info"><h4>${def.name}</h4><p>${def.desc}</p></div>`;
+    el.addEventListener('dragstart', e => {
+      draggedType = type;
+      e.dataTransfer.effectAllowed = 'copy';
+      el.style.opacity = '.5';
+    });
+    el.addEventListener('dragend', () => { el.style.opacity = '1'; draggedType = null; });
+    el.addEventListener('click', () => addSection(type));
+    lib.appendChild(el);
+  }
+}
+
+// ===================== SECTION RENDERERS =====================
+const PADDING_MAP = { small: '30px 40px', medium: '60px 40px', large: '90px 40px' };
+const FONT_SIZE_MAP = { small: { h: '28px', p: '15px' }, medium: { h: '36px', p: '16px' }, large: { h: '48px', p: '18px' } };
+
+function getBg(c) {
+  if (c.bgType === 'gradient') return `linear-gradient(135deg, ${c.gradientFrom || c.bgColor}, ${c.gradientTo || c.bgColor})`;
+  if (c.bgType === 'image' && c.bgImage) return `url(${c.bgImage}) center/cover no-repeat`;
+  return c.bgColor || '#ffffff';
+}
+
+function renderSectionContent(sec) {
+  const c = sec.content;
+  const pad = PADDING_MAP[c.padding || 'large'];
+  const fs = FONT_SIZE_MAP[c.fontSize || 'large'] || FONT_SIZE_MAP.large;
+
+  switch (sec.type) {
+    case 'hero': {
+      const bg = getBg(c);
+      const bgProp = bg.startsWith('url') || bg.startsWith('linear') ? 'background' : 'background-color';
+      return `<div style="${bgProp}:${bg};padding:${pad};text-align:center;position:relative;overflow:hidden">
+        ${c.bgType === 'image' ? '<div style="position:absolute;inset:0;background:rgba(0,0,0,0.45)"></div>' : ''}
+        <div style="position:relative;max-width:700px;margin:0 auto">
+          <h1 contenteditable="true" data-field="heading" style="font-size:${fs.h};font-weight:800;color:${c.textColor};margin-bottom:16px;line-height:1.15;letter-spacing:-1px">${c.heading}</h1>
+          <p contenteditable="true" data-field="subtitle" style="font-size:${fs.p};color:${c.textColor};opacity:.85;margin-bottom:32px;line-height:1.6">${c.subtitle}</p>
+          <a href="${c.buttonUrl}" style="display:inline-block;padding:14px 36px;background:${c.accentColor};color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:16px;transition:transform .2s">${c.buttonText}</a>
+        </div>
+      </div>`;
+    }
+    case 'features': {
+      const cards = c.features.map((f, i) => `<div style="flex:1;min-width:200px;background:${c.bgColor === '#ffffff' ? '#f8fafc' : 'rgba(255,255,255,0.05)'};padding:32px 24px;border-radius:12px;text-align:center">
+        <div style="font-size:36px;margin-bottom:12px">${f.icon}</div>
+        <h3 contenteditable="true" data-field="features.${i}.title" style="font-size:18px;font-weight:700;color:${c.textColor};margin-bottom:8px">${f.title}</h3>
+        <p contenteditable="true" data-field="features.${i}.desc" style="font-size:14px;color:${c.textColor};opacity:.7;line-height:1.6">${f.desc}</p>
+      </div>`).join('');
+      return `<div style="background:${c.bgColor};padding:${pad}">
+        <h2 contenteditable="true" data-field="heading" style="text-align:center;font-size:32px;font-weight:800;color:${c.textColor};margin-bottom:48px">${c.heading}</h2>
+        <div style="display:flex;gap:20px;flex-wrap:wrap;max-width:900px;margin:0 auto">${cards}</div>
+      </div>`;
+    }
+    case 'about': {
+      return `<div style="background:${c.bgColor};padding:${pad}">
+        <div style="max-width:700px;margin:0 auto">
+          <h2 contenteditable="true" data-field="heading" style="font-size:32px;font-weight:800;color:${c.textColor};margin-bottom:20px">${c.heading}</h2>
+          <p contenteditable="true" data-field="text" style="font-size:16px;color:${c.textColor};opacity:.8;line-height:1.8">${c.text}</p>
+          ${c.imageUrl ? `<img src="${c.imageUrl}" style="width:100%;border-radius:12px;margin-top:24px" alt="">` : ''}
+        </div>
+      </div>`;
+    }
+    case 'imagebanner': {
+      return `<div style="position:relative;min-height:300px;background:url(${c.imageUrl}) center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;padding:${pad}">
+        <div style="position:absolute;inset:0;background:${c.overlayColor}"></div>
+        <div style="position:relative">
+          <h2 contenteditable="true" data-field="overlayText" style="font-size:36px;font-weight:800;color:${c.textColor};margin-bottom:12px">${c.overlayText}</h2>
+          <p contenteditable="true" data-field="overlaySubtext" style="font-size:18px;color:${c.textColor};opacity:.9">${c.overlaySubtext}</p>
+        </div>
+      </div>`;
+    }
+    case 'testimonials': {
+      const cards = c.testimonials.map((t, i) => `<div style="flex:1;min-width:220px;background:${c.bgColor === '#f1f5f9' ? '#ffffff' : '#f8fafc'};padding:28px;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.06)">
+        <div style="font-size:28px;color:${c.accentColor};margin-bottom:12px">\u201C</div>
+        <p contenteditable="true" data-field="testimonials.${i}.quote" style="font-size:14px;color:${c.textColor};line-height:1.7;margin-bottom:16px;font-style:italic">${t.quote}</p>
+        <div><strong contenteditable="true" data-field="testimonials.${i}.name" style="font-size:14px;color:${c.textColor}">${t.name}</strong><br><span contenteditable="true" data-field="testimonials.${i}.role" style="font-size:12px;color:${c.textColor};opacity:.6">${t.role}</span></div>
+      </div>`).join('');
+      return `<div style="background:${c.bgColor};padding:${pad}">
+        <h2 contenteditable="true" data-field="heading" style="text-align:center;font-size:32px;font-weight:800;color:${c.textColor};margin-bottom:48px">${c.heading}</h2>
+        <div style="display:flex;gap:20px;flex-wrap:wrap;max-width:900px;margin:0 auto">${cards}</div>
+      </div>`;
+    }
+    case 'pricing': {
+      const cards = c.plans.map((p, i) => {
+        const hl = p.highlighted;
+        const feats = p.features.map(f => `<li style="padding:8px 0;border-bottom:1px solid ${hl ? 'rgba(255,255,255,0.15)' : '#e2e8f0'};font-size:14px">\u2713 ${f}</li>`).join('');
+        return `<div style="flex:1;min-width:200px;background:${hl ? c.accentColor : (c.bgColor === '#ffffff' ? '#f8fafc' : 'rgba(255,255,255,0.05)')};color:${hl ? '#fff' : c.textColor};padding:36px 28px;border-radius:16px;text-align:center;${hl ? 'transform:scale(1.05);box-shadow:0 20px 40px rgba(16,185,129,0.3)' : ''}">
+          <h3 style="font-size:16px;font-weight:600;margin-bottom:8px;opacity:.8">${p.name}</h3>
+          <div style="font-size:44px;font-weight:800;margin-bottom:4px">${p.price}</div>
+          <div style="font-size:14px;opacity:.6;margin-bottom:24px">${p.period}</div>
+          <ul style="list-style:none;text-align:left;margin-bottom:28px">${feats}</ul>
+          <a href="#" style="display:block;padding:12px;background:${hl ? '#fff' : c.accentColor};color:${hl ? c.accentColor : '#fff'};border-radius:8px;text-decoration:none;font-weight:700;font-size:14px">Choose ${p.name}</a>
+        </div>`;
+      }).join('');
+      return `<div style="background:${c.bgColor};padding:${pad}">
+        <h2 contenteditable="true" data-field="heading" style="text-align:center;font-size:32px;font-weight:800;color:${c.textColor};margin-bottom:48px">${c.heading}</h2>
+        <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:center;max-width:960px;margin:0 auto">${cards}</div>
+      </div>`;
+    }
+    case 'contact': {
+      return `<div style="background:${c.bgColor};padding:${pad}">
+        <div style="max-width:560px;margin:0 auto;text-align:center">
+          <h2 contenteditable="true" data-field="heading" style="font-size:32px;font-weight:800;color:${c.textColor};margin-bottom:12px">${c.heading}</h2>
+          <p contenteditable="true" data-field="subtitle" style="font-size:16px;color:${c.textColor};opacity:.7;margin-bottom:36px">${c.subtitle}</p>
+          <form onsubmit="return false" style="display:flex;flex-direction:column;gap:14px;text-align:left">
+            <div style="display:flex;gap:14px"><input placeholder="Your Name" style="flex:1;padding:12px 16px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;background:#fff;color:#1e293b"><input placeholder="Email Address" style="flex:1;padding:12px 16px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;background:#fff;color:#1e293b"></div>
+            <textarea placeholder="Your Message" rows="4" style="padding:12px 16px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;resize:vertical;background:#fff;color:#1e293b"></textarea>
+            <button type="button" style="padding:14px;background:${c.accentColor};color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer">Send Message</button>
+          </form>
+        </div>
+      </div>`;
+    }
+    case 'faq': {
+      const items = c.items.map((item, i) => `<div class="faq-item" style="border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;margin-bottom:10px">
+        <div onclick="this.parentElement.classList.toggle('open');this.querySelector('.faq-arrow').style.transform=this.parentElement.classList.contains('open')?'rotate(180deg)':''" style="padding:18px 20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px;color:${c.textColor}">
+          <span contenteditable="true" data-field="items.${i}.q">${item.q}</span>
+          <span class="faq-arrow" style="transition:transform .2s;flex-shrink:0;margin-left:12px">\u25BC</span>
+        </div>
+        <div style="max-height:0;overflow:hidden;transition:max-height .3s ease">
+          <p contenteditable="true" data-field="items.${i}.a" style="padding:0 20px 18px;font-size:14px;color:${c.textColor};opacity:.7;line-height:1.7">${item.a}</p>
+        </div>
+      </div>`).join('');
+      return `<div style="background:${c.bgColor};padding:${pad}">
+        <h2 contenteditable="true" data-field="heading" style="text-align:center;font-size:32px;font-weight:800;color:${c.textColor};margin-bottom:40px">${c.heading}</h2>
+        <div style="max-width:680px;margin:0 auto">${items}</div>
+      </div>
+      <style>.faq-item.open>div:last-child{max-height:200px !important}</style>`;
+    }
+    case 'gallery': {
+      const imgs = c.images.map((url, i) => `<div style="flex:1 1 calc(33.333% - 12px);min-width:150px;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#f1f5f9">
+        <img src="${url}" style="width:100%;height:100%;object-fit:cover" alt="Gallery image ${i+1}">
+      </div>`).join('');
+      return `<div style="background:${c.bgColor};padding:${pad}">
+        <h2 contenteditable="true" data-field="heading" style="text-align:center;font-size:32px;font-weight:800;color:${c.textColor};margin-bottom:40px">${c.heading}</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;max-width:900px;margin:0 auto">${imgs}</div>
+      </div>`;
+    }
+    case 'cta': {
+      const bg = getBg(c);
+      const bgProp = bg.startsWith('linear') ? 'background' : 'background-color';
+      return `<div style="${bgProp}:${bg};padding:${pad};text-align:center">
+        <div style="max-width:600px;margin:0 auto">
+          <h2 contenteditable="true" data-field="heading" style="font-size:36px;font-weight:800;color:${c.textColor};margin-bottom:16px">${c.heading}</h2>
+          <p contenteditable="true" data-field="text" style="font-size:17px;color:${c.textColor};opacity:.8;margin-bottom:32px;line-height:1.6">${c.text}</p>
+          <a href="${c.buttonUrl}" style="display:inline-block;padding:14px 40px;background:${c.accentColor};color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:16px">${c.buttonText}</a>
+        </div>
+      </div>`;
+    }
+    case 'footer': {
+      const links = c.links.map(l => `<a href="#" style="color:${c.accentColor};text-decoration:none;font-size:14px">${l}</a>`).join('');
+      return `<div style="background:${c.bgColor};padding:${PADDING_MAP[c.padding || 'medium']};text-align:center">
+        <div style="font-size:20px;font-weight:800;color:${c.accentColor};margin-bottom:16px">${c.brand}</div>
+        <div style="display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:20px">${links}</div>
+        <p style="font-size:13px;color:${c.textColor};opacity:.6">${c.copyright}</p>
+      </div>`;
+    }
+    case 'spacer': {
+      return `<div style="background:${c.bgColor};height:${c.height}px;display:flex;align-items:center;justify-content:center">
+        ${c.showLine ? `<div style="width:80%;max-width:600px;height:1px;background:${c.lineColor}"></div>` : ''}
+      </div>`;
+    }
+    default: return '<div style="padding:40px;text-align:center;color:#999">Unknown section</div>';
+  }
+}
+
+// ===================== CANVAS RENDERING =====================
+function renderCanvas() {
+  const canvas = document.getElementById('canvas');
+  if (state.sections.length === 0) {
+    canvas.innerHTML = `<div class="canvas-empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg>
+      <h3>Start Building</h3>
+      <p>Drag sections from the left panel or click them to add.<br>Choose a template from the dropdown to get started quickly.</p>
+    </div>`;
+    return;
+  }
+  let html = '';
+  state.sections.forEach((sec, idx) => {
+    const selected = sec.id === state.selectedId;
+    html += `<div class="canvas-section${selected ? ' selected' : ''}" data-id="${sec.id}" data-index="${idx}">
+      <span class="section-label">${SECTION_DEFS[sec.type]?.name || sec.type}</span>
+      <div class="section-controls">
+        ${idx > 0 ? `<button title="Move up" onclick="event.stopPropagation();moveSection('${sec.id}',-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg></button>` : ''}
+        ${idx < state.sections.length - 1 ? `<button title="Move down" onclick="event.stopPropagation();moveSection('${sec.id}',1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>` : ''}
+        <button title="Duplicate" onclick="event.stopPropagation();duplicateSection('${sec.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+        <button class="delete-btn" title="Delete" onclick="event.stopPropagation();deleteSection('${sec.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></button>
+      </div>
+      ${renderSectionContent(sec)}
+    </div>`;
+  });
+  canvas.innerHTML = html;
+
+  // Attach click handlers
+  canvas.querySelectorAll('.canvas-section').forEach(el => {
+    el.addEventListener('click', (e) => {
+      if (e.target.closest('.section-controls')) return;
+      selectSection(el.dataset.id);
+    });
+  });
+
+  // ContentEditable handlers
+  canvas.querySelectorAll('[contenteditable]').forEach(el => {
+    el.addEventListener('blur', () => {
+      const field = el.dataset.field;
+      const secEl = el.closest('.canvas-section');
+      if (!secEl || !field) return;
+      const sec = state.sections.find(s => s.id === secEl.dataset.id);
+      if (!sec) return;
+      setNestedValue(sec.content, field, el.innerText);
+      renderProps();
+    });
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey && el.tagName !== 'P') {
+        e.preventDefault();
+        el.blur();
+      }
+    });
+  });
+}
+
+function setNestedValue(obj, path, value) {
+  const parts = path.split('.');
+  let cur = obj;
+  for (let i = 0; i < parts.length - 1; i++) {
+    const k = isNaN(parts[i]) ? parts[i] : parseInt(parts[i]);
+    cur = cur[k];
+  }
+  const lastKey = isNaN(parts[parts.length - 1]) ? parts[parts.length - 1] : parseInt(parts[parts.length - 1]);
+  cur[lastKey] = value;
+}
+
+function getNestedValue(obj, path) {
+  return path.split('.').reduce((o, k) => o && o[isNaN(k) ? k : parseInt(k)], obj);
+}
+
+// ===================== SECTION OPERATIONS =====================
+function addSection(type, content, insertIndex) {
+  const sec = {
+    id: uid(),
+    type,
+    content: content || SECTION_DEFS[type].defaults()
+  };
+  if (insertIndex !== undefined) {
+    state.sections.splice(insertIndex, 0, sec);
+  } else {
+    state.sections.push(sec);
+  }
+  state.selectedId = sec.id;
+  renderCanvas();
+  renderProps();
+  // Scroll to new section
+  setTimeout(() => {
+    const el = document.querySelector(`[data-id="${sec.id}"]`);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 50);
+}
+
+function deleteSection(id) {
+  state.sections = state.sections.filter(s => s.id !== id);
+  if (state.selectedId === id) state.selectedId = null;
+  renderCanvas();
+  renderProps();
+}
+
+function duplicateSection(id) {
+  const idx = state.sections.findIndex(s => s.id === id);
+  if (idx === -1) return;
+  const clone = deepClone(state.sections[idx]);
+  clone.id = uid();
+  state.sections.splice(idx + 1, 0, clone);
+  state.selectedId = clone.id;
+  renderCanvas();
+  renderProps();
+}
+
+function moveSection(id, dir) {
+  const idx = state.sections.findIndex(s => s.id === id);
+  const newIdx = idx + dir;
+  if (newIdx < 0 || newIdx >= state.sections.length) return;
+  [state.sections[idx], state.sections[newIdx]] = [state.sections[newIdx], state.sections[idx]];
+  renderCanvas();
+  renderProps();
+}
+
+function selectSection(id) {
+  state.selectedId = id;
+  renderCanvas();
+  renderProps();
+}
+
+// ===================== PROPERTIES PANEL =====================
+function renderProps() {
+  const body = document.getElementById('propsBody');
+  const sec = state.sections.find(s => s.id === state.selectedId);
+  if (!sec) {
+    body.innerHTML = `<div class="props-empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      <p>Select a section on the canvas to edit its properties</p>
+    </div>`;
+    return;
+  }
+  const c = sec.content;
+  const def = SECTION_DEFS[sec.type];
+  let html = `<div style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between">
+    <span style="font-size:14px;font-weight:700;color:var(--accent)">${def.name}</span>
+    <button onclick="deleteSection('${sec.id}')" style="color:var(--danger);font-size:11px;padding:4px 8px;border-radius:4px;background:rgba(239,68,68,.1)">Delete</button>
+  </div>`;
+
+  // Common text fields per section type
+  const textField = (label, field, type = 'text') => {
+    const val = getNestedValue(c, field) || '';
+    if (type === 'textarea') {
+      return `<div class="prop-group"><label>${label}</label><textarea data-field="${field}" oninput="updateProp('${sec.id}','${field}',this.value)">${val}</textarea></div>`;
+    }
+    return `<div class="prop-group"><label>${label}</label><input type="text" value="${val.replace(/"/g, '&quot;')}" data-field="${field}" oninput="updateProp('${sec.id}','${field}',this.value)"></div>`;
+  };
+
+  const colorField = (label, field) => {
+    const val = getNestedValue(c, field) || '#000000';
+    return `<div class="prop-group"><label>${label}</label><div class="color-input-wrap">
+      <input type="color" value="${val}" oninput="updateProp('${sec.id}','${field}',this.value);this.nextElementSibling.value=this.value">
+      <input type="text" value="${val}" oninput="updateProp('${sec.id}','${field}',this.value);this.previousElementSibling.value=this.value">
+    </div></div>`;
+  };
+
+  const selectField = (label, field, options) => {
+    const val = getNestedValue(c, field);
+    const opts = options.map(o => `<option value="${o.v}" ${val === o.v ? 'selected' : ''}>${o.l}</option>`).join('');
+    return `<div class="prop-group"><label>${label}</label><select onchange="updateProp('${sec.id}','${field}',this.value)">${opts}</select></div>`;
+  };
+
+  // Section-specific fields
+  switch (sec.type) {
+    case 'hero':
+      html += textField('Heading', 'heading');
+      html += textField('Subtitle', 'subtitle', 'textarea');
+      html += textField('Button Text', 'buttonText');
+      html += textField('Button URL', 'buttonUrl');
+      html += '<div class="prop-divider"></div>';
+      html += selectField('Background Type', 'bgType', [{ v: 'solid', l: 'Solid Color' }, { v: 'gradient', l: 'Gradient' }, { v: 'image', l: 'Image' }]);
+      if (c.bgType === 'gradient') {
+        html += colorField('Gradient From', 'gradientFrom');
+        html += colorField('Gradient To', 'gradientTo');
+      } else if (c.bgType === 'image') {
+        html += textField('Background Image URL', 'bgImage');
+      } else {
+        html += colorField('Background Color', 'bgColor');
+      }
+      html += colorField('Text Color', 'textColor');
+      html += colorField('Accent Color', 'accentColor');
+      html += selectField('Font Size', 'fontSize', [{ v: 'small', l: 'Small' }, { v: 'medium', l: 'Medium' }, { v: 'large', l: 'Large' }]);
+      break;
+
+    case 'features':
+      html += textField('Heading', 'heading');
+      html += '<div class="prop-divider"></div>';
+      c.features.forEach((f, i) => {
+        html += `<div style="background:var(--bg3);padding:10px;border-radius:8px;margin-bottom:8px">
+          <div style="font-size:11px;font-weight:700;color:var(--text3);margin-bottom:6px">FEATURE ${i + 1}</div>`;
+        html += textField('Icon (emoji)', `features.${i}.icon`);
+        html += textField('Title', `features.${i}.title`);
+        html += textField('Description', `features.${i}.desc`, 'textarea');
+        html += '</div>';
+      });
+      html += '<div class="prop-divider"></div>';
+      html += colorField('Background', 'bgColor');
+      html += colorField('Text Color', 'textColor');
+      html += colorField('Accent', 'accentColor');
+      break;
+
+    case 'about':
+      html += textField('Heading', 'heading');
+      html += textField('Text', 'text', 'textarea');
+      html += textField('Image URL (optional)', 'imageUrl');
+      html += '<div class="prop-divider"></div>';
+      html += colorField('Background', 'bgColor');
+      html += colorField('Text Color', 'textColor');
+      break;
+
+    case 'imagebanner':
+      html += textField('Image URL', 'imageUrl');
+      html += textField('Overlay Text', 'overlayText');
+      html += textField('Overlay Subtext', 'overlaySubtext');
+      html += textField('Overlay Color', 'overlayColor');
+      html += colorField('Text Color', 'textColor');
+      break;
+
+    case 'testimonials':
+      html += textField('Heading', 'heading');
+      html += '<div class="prop-divider"></div>';
+      c.testimonials.forEach((t, i) => {
+        html += `<div style="background:var(--bg3);padding:10px;border-radius:8px;margin-bottom:8px">
+          <div style="font-size:11px;font-weight:700;color:var(--text3);margin-bottom:6px">TESTIMONIAL ${i + 1}</div>`;
+        html += textField('Quote', `testimonials.${i}.quote`, 'textarea');
+        html += textField('Name', `testimonials.${i}.name`);
+        html += textField('Role', `testimonials.${i}.role`);
+        html += '</div>';
+      });
+      html += '<div class="prop-divider"></div>';
+      html += colorField('Background', 'bgColor');
+      html += colorField('Text Color', 'textColor');
+      html += colorField('Accent', 'accentColor');
+      break;
+
+    case 'pricing':
+      html += textField('Heading', 'heading');
+      html += '<div class="prop-divider"></div>';
+      c.plans.forEach((p, i) => {
+        html += `<div style="background:var(--bg3);padding:10px;border-radius:8px;margin-bottom:8px">
+          <div style="font-size:11px;font-weight:700;color:var(--text3);margin-bottom:6px">PLAN ${i + 1} ${p.highlighted ? '(FEATURED)' : ''}</div>`;
+        html += textField('Plan Name', `plans.${i}.name`);
+        html += textField('Price', `plans.${i}.price`);
+        html += textField('Period', `plans.${i}.period`);
+        // Populate CSV from features array for the text field
+        sec.content.plans[i].features_csv = sec.content.plans[i].features.join(', ');
+        html += textField('Features (comma-separated)', `plans.${i}.features_csv`);
+        // Inject a hidden sync
+        html += `<div class="prop-group"><label>Highlighted</label><select onchange="updateProp('${sec.id}','plans.${i}.highlighted',this.value==='true')"><option value="false" ${!p.highlighted ? 'selected' : ''}>No</option><option value="true" ${p.highlighted ? 'selected' : ''}>Yes</option></select></div>`;
+        html += '</div>';
+      });
+      html += '<div class="prop-divider"></div>';
+      html += colorField('Background', 'bgColor');
+      html += colorField('Text Color', 'textColor');
+      html += colorField('Accent', 'accentColor');
+      break;
+
+    case 'contact':
+      html += textField('Heading', 'heading');
+      html += textField('Subtitle', 'subtitle');
+      html += '<div class="prop-divider"></div>';
+      html += colorField('Background', 'bgColor');
+      html += colorField('Text Color', 'textColor');
+      html += colorField('Accent', 'accentColor');
+      break;
+
+    case 'faq':
+      html += textField('Heading', 'heading');
+      html += '<div class="prop-divider"></div>';
+      c.items.forEach((item, i) => {
+        html += `<div style="background:var(--bg3);padding:10px;border-radius:8px;margin-bottom:8px">
+          <div style="font-size:11px;font-weight:700;color:var(--text3);margin-bottom:6px">Q&A ${i + 1}</div>`;
+        html += textField('Question', `items.${i}.q`);
+        html += textField('Answer', `items.${i}.a`, 'textarea');
+        html += '</div>';
+      });
+      html += `<button onclick="addFaqItem('${sec.id}')" style="width:100%;padding:8px;background:var(--bg3);border:1px dashed var(--border);border-radius:8px;color:var(--text2);font-size:12px;margin-bottom:12px">+ Add Question</button>`;
+      html += '<div class="prop-divider"></div>';
+      html += colorField('Background', 'bgColor');
+      html += colorField('Text Color', 'textColor');
+      break;
+
+    case 'gallery':
+      html += textField('Heading', 'heading');
+      html += '<div class="prop-divider"></div>';
+      c.images.forEach((url, i) => {
+        html += textField(`Image ${i + 1} URL`, `images.${i}`);
+      });
+      html += `<button onclick="addGalleryImage('${sec.id}')" style="width:100%;padding:8px;background:var(--bg3);border:1px dashed var(--border);border-radius:8px;color:var(--text2);font-size:12px;margin-bottom:12px">+ Add Image</button>`;
+      html += '<div class="prop-divider"></div>';
+      html += colorField('Background', 'bgColor');
+      html += colorField('Text Color', 'textColor');
+      break;
+
+    case 'cta':
+      html += textField('Heading', 'heading');
+      html += textField('Text', 'text', 'textarea');
+      html += textField('Button Text', 'buttonText');
+      html += textField('Button URL', 'buttonUrl');
+      html += '<div class="prop-divider"></div>';
+      html += colorField('Background', 'bgColor');
+      html += colorField('Text Color', 'textColor');
+      html += colorField('Accent', 'accentColor');
+      break;
+
+    case 'footer':
+      html += textField('Brand Name', 'brand');
+      sec.content.links_csv = sec.content.links.join(', ');
+      html += textField('Links (comma-separated)', 'links_csv');
+      html += textField('Copyright', 'copyright');
+      html += '<div class="prop-divider"></div>';
+      html += colorField('Background', 'bgColor');
+      html += colorField('Text Color', 'textColor');
+      html += colorField('Accent', 'accentColor');
+      break;
+
+    case 'spacer':
+      html += `<div class="prop-group"><label>Height (px)</label><input type="number" value="${c.height}" min="10" max="300" oninput="updateProp('${sec.id}','height',parseInt(this.value)||60)"></div>`;
+      html += `<div class="prop-group"><label>Show Line</label><select onchange="updateProp('${sec.id}','showLine',this.value==='true')"><option value="true" ${c.showLine ? 'selected' : ''}>Yes</option><option value="false" ${!c.showLine ? 'selected' : ''}>No</option></select></div>`;
+      html += colorField('Line Color', 'lineColor');
+      html += colorField('Background', 'bgColor');
+      break;
+  }
+
+  // Padding for all
+  if (sec.type !== 'spacer') {
+    html += selectField('Padding', 'padding', [{ v: 'small', l: 'Small' }, { v: 'medium', l: 'Medium' }, { v: 'large', l: 'Large' }]);
+  }
+
+  body.innerHTML = html;
+}
+
+function updateProp(secId, field, value) {
+  const sec = state.sections.find(s => s.id === secId);
+  if (!sec) return;
+
+  // Handle CSV fields for footer links and pricing features
+  if (field === 'links_csv') {
+    sec.content.links = value.split(',').map(s => s.trim()).filter(Boolean);
+    renderCanvas();
+    return;
+  }
+  if (field.endsWith('features_csv')) {
+    const parts = field.split('.');
+    const planIdx = parseInt(parts[1]);
+    sec.content.plans[planIdx].features = value.split(',').map(s => s.trim()).filter(Boolean);
+    renderCanvas();
+    return;
+  }
+
+  setNestedValue(sec.content, field, value);
+  renderCanvas();
+}
+
+function addFaqItem(secId) {
+  const sec = state.sections.find(s => s.id === secId);
+  if (!sec) return;
+  sec.content.items.push({ q: 'New Question?', a: 'Answer goes here.' });
+  renderCanvas();
+  renderProps();
+}
+
+function addGalleryImage(secId) {
+  const sec = state.sections.find(s => s.id === secId);
+  if (!sec) return;
+  sec.content.images.push('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&h=300&fit=crop');
+  renderCanvas();
+  renderProps();
+}
+
+// ===================== DRAG & DROP ON CANVAS =====================
+function setupCanvasDrop() {
+  const wrap = document.getElementById('canvasWrap');
+  wrap.addEventListener('dragover', e => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'copy';
+    wrap.classList.add('drag-over-active');
+  });
+  wrap.addEventListener('dragleave', () => {
+    wrap.classList.remove('drag-over-active');
+  });
+  wrap.addEventListener('drop', e => {
+    e.preventDefault();
+    wrap.classList.remove('drag-over-active');
+    if (!draggedType) return;
+
+    // Determine insert index based on drop position
+    const canvas = document.getElementById('canvas');
+    const sectionEls = canvas.querySelectorAll('.canvas-section');
+    let insertIdx = state.sections.length;
+
+    for (let i = 0; i < sectionEls.length; i++) {
+      const rect = sectionEls[i].getBoundingClientRect();
+      const midY = rect.top + rect.height / 2;
+      if (e.clientY < midY) {
+        insertIdx = i;
+        break;
+      }
+    }
+
+    addSection(draggedType, null, insertIdx);
+    draggedType = null;
+  });
+}
+
+// ===================== TEMPLATES =====================
+function loadTemplate(name) {
+  if (!TEMPLATES[name]) return;
+  const tmpl = TEMPLATES[name];
+  if (state.sections.length > 0 && !confirm(`Load "${tmpl.name}" template? This will replace your current project.`)) return;
+  state.sections = [];
+  state.selectedId = null;
+  tmpl.sections.forEach((type, i) => {
+    const content = SECTION_DEFS[type].defaults();
+    if (tmpl.overrides && tmpl.overrides[i]) {
+      Object.assign(content, tmpl.overrides[i]);
+    }
+    state.sections.push({ id: uid(), type, content });
+  });
+  renderCanvas();
+  renderProps();
+  showToast(`"${tmpl.name}" template loaded`);
+  document.getElementById('canvasWrap').scrollTop = 0;
+}
+
+// ===================== PREVIEW MODE =====================
+function togglePreview() {
+  state.previewMode = !state.previewMode;
+  const main = document.getElementById('mainArea');
+  const wrap = document.getElementById('canvasWrap');
+  const sl = document.getElementById('sidebarLeft');
+  const sr = document.getElementById('sidebarRight');
+  const btn = document.getElementById('previewBtn');
+
+  if (state.previewMode) {
+    sl.classList.add('hidden');
+    sr.classList.add('hidden');
+    wrap.classList.add('preview-mode');
+    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg> Editor`;
+    state.selectedId = null;
+    renderCanvas();
+  } else {
+    sl.classList.remove('hidden');
+    sr.classList.remove('hidden');
+    wrap.classList.remove('preview-mode');
+    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> Preview`;
+    renderCanvas();
+    renderProps();
+  }
+}
+
+// ===================== EXPORT =====================
+function generateExportHTML() {
+  let sectionsHTML = '';
+  state.sections.forEach(sec => {
+    // Re-render content for export (strip contenteditable and section controls)
+    let content = renderSectionContent(sec);
+    content = content.replace(/\s*contenteditable="true"/g, '');
+    content = content.replace(/\s*data-field="[^"]*"/g, '');
+    sectionsHTML += content;
+  });
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Website</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:#1e293b;line-height:1.6}
+img{max-width:100%;height:auto}
+a{transition:opacity .2s}
+a:hover{opacity:.85}
+.faq-item.open>div:last-child{max-height:200px !important}
+@media(max-width:768px){
+  h1{font-size:32px !important}
+  h2{font-size:26px !important}
+  [style*="display:flex"][style*="gap"]{flex-direction:column !important}
+  [style*="padding:90px"]{padding:50px 20px !important}
+  [style*="padding:60px"]{padding:40px 20px !important}
+}
+</style>
+</head>
+<body>
+${sectionsHTML}
+<div style="text-align:center;padding:16px;background:#0f172a;border-top:1px solid #1e293b">
+  <a href="https://pageforge.site" target="_blank" style="color:#64748b;font-size:12px;text-decoration:none;font-family:Inter,sans-serif">Built with PageForge</a>
+</div>
+</body>
+</html>`;
+}
+
+function downloadExport() {
+  const html = generateExportHTML();
+  const blob = new Blob([html], { type: 'text/html' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'my-website.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('Website exported successfully!');
+  document.getElementById('exportModal').classList.remove('active');
+}
+
+// ===================== SAVE / LOAD =====================
+function saveProject() {
+  const data = JSON.stringify({ sections: state.sections, globalStyles: state.globalStyles, version: 1 });
+  localStorage.setItem('pageforge_project', data);
+  const ind = document.getElementById('saveIndicator');
+  ind.innerHTML = '<span class="dot"></span> Saved';
+  showToast('Project saved!');
+}
+
+function loadProject() {
+  try {
+    const raw = localStorage.getItem('pageforge_project');
+    if (!raw) return false;
+    const data = JSON.parse(raw);
+    if (data.sections && Array.isArray(data.sections)) {
+      state.sections = data.sections;
+      state.globalStyles = data.globalStyles || state.globalStyles;
+      return true;
+    }
+  } catch (e) { console.error('Load error:', e); }
+  return false;
+}
+
+function newProject() {
+  if (state.sections.length > 0 && !confirm('Start a new project? Unsaved changes will be lost.')) return;
+  state.sections = [];
+  state.selectedId = null;
+  renderCanvas();
+  renderProps();
+  showToast('New project created');
+}
+
+// Auto-save
+function startAutoSave() {
+  setInterval(() => {
+    if (state.sections.length > 0) {
+      const data = JSON.stringify({ sections: state.sections, globalStyles: state.globalStyles, version: 1 });
+      localStorage.setItem('pageforge_project', data);
+      const ind = document.getElementById('saveIndicator');
+      ind.innerHTML = '<span class="dot"></span> Auto-saved';
+      setTimeout(() => { ind.innerHTML = '<span class="dot"></span> Saved'; }, 1500);
+    }
+  }, 30000);
+}
+
+// ===================== KEYBOARD SHORTCUTS =====================
+document.addEventListener('keydown', e => {
+  if (e.key === 'Delete' && state.selectedId && !e.target.closest('[contenteditable]') && !e.target.closest('input') && !e.target.closest('textarea')) {
+    deleteSection(state.selectedId);
+  }
+  if (e.key === 'Escape') {
+    if (state.previewMode) togglePreview();
+    else if (document.getElementById('exportModal').classList.contains('active')) {
+      document.getElementById('exportModal').classList.remove('active');
+    } else {
+      state.selectedId = null;
+      renderCanvas();
+      renderProps();
+    }
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+    e.preventDefault();
+    saveProject();
+  }
+});
+
+// ===================== INIT =====================
+function init() {
+  renderLibrary();
+  setupCanvasDrop();
+
+  // Load saved project or show empty
+  if (!loadProject()) {
+    // Optionally load default template
+  }
+  renderCanvas();
+  renderProps();
+  startAutoSave();
+
+  // Event listeners
+  document.getElementById('templateSelect').addEventListener('change', e => {
+    if (e.target.value) {
+      loadTemplate(e.target.value);
+      e.target.value = '';
+    }
+  });
+  document.getElementById('previewBtn').addEventListener('click', togglePreview);
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    document.getElementById('exportModal').classList.add('active');
+  });
+  document.getElementById('exportCancel').addEventListener('click', () => {
+    document.getElementById('exportModal').classList.remove('active');
+  });
+  document.getElementById('exportConfirm').addEventListener('click', downloadExport);
+  document.getElementById('saveBtn').addEventListener('click', saveProject);
+  document.getElementById('newProjectBtn').addEventListener('click', newProject);
+
+  // Close modal on overlay click
+  document.getElementById('exportModal').addEventListener('click', e => {
+    if (e.target === e.currentTarget) e.currentTarget.classList.remove('active');
+  });
+
+  // Deselect on canvas background click
+  document.getElementById('canvasWrap').addEventListener('click', e => {
+    if (e.target === e.currentTarget || e.target === document.getElementById('canvas')) {
+      if (!e.target.closest('.canvas-section')) {
+        state.selectedId = null;
+        renderCanvas();
+        renderProps();
+      }
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

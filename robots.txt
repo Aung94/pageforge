@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aung94.github.io/pageforge/sitemap.xml

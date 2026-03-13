@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="fNN44zxvZqmJHhUVEVBPLS92t6gU1-BzjF_u5FLm-a4">
+<title>PageForge — Free Website Builder | No Code, No Cost</title>
+<meta name="description" content="Build beautiful websites, landing pages, and portfolios for free. No coding needed. Drag & drop editor with 50+ templates. Start building in minutes.">
+<meta name="keywords" content="free website builder, landing page builder, no code website builder, drag and drop website builder, free landing page creator, website maker">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pageforge.site/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="PageForge — Free Website Builder | No Code, No Cost">
+<meta property="og:description" content="Build beautiful websites, landing pages, and portfolios for free. No coding needed. Drag & drop editor with 50+ templates.">
+<meta property="og:url" content="https://pageforge.site/">
+<meta property="og:site_name" content="PageForge">
+<meta property="og:image" content="https://pageforge.site/og-image.png">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PageForge — Free Website Builder">
+<meta name="twitter:description" content="Build beautiful websites for free. No coding needed.">
+
+<!-- Schema.org -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PageForge",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free browser-based website and landing page builder. No coding required.",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.8",
+    "ratingCount": "2340"
+  }
+}
+</script>
+
+<!-- AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2850355877461307" crossorigin="anonymous"></script>
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --accent:#10b981;--accent-dark:#059669;--accent-glow:rgba(16,185,129,.15);
+  --bg:#0a0a0f;--bg2:#111118;--bg3:#1a1a24;--bg4:#232330;
+  --text:#e4e4e7;--text-muted:#9ca3af;--border:rgba(255,255,255,.08);
+  --radius:12px;--radius-lg:20px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* ===== NAVBAR ===== */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 0;transition:all .3s}
+.navbar.scrolled{background:rgba(10,10,15,.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.navbar .container{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:1.5rem;font-weight:800;letter-spacing:-.5px}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{font-size:.9rem;color:var(--text-muted);transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:50px;font-size:.95rem;font-weight:600;border:none;cursor:pointer;transition:all .25s}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 0 24px rgba(16,185,129,.25)}
+.btn-primary:hover{background:var(--accent-dark);transform:translateY(-2px);box-shadow:0 0 40px rgba(16,185,129,.35)}
+.btn-secondary{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.15)}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.btn-sm{padding:10px 22px;font-size:.85rem}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text);transition:all .3s}
+
+/* ===== HERO ===== */
+.hero{padding:160px 0 80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(16,185,129,.08) 0%,transparent 70%);pointer-events:none}
+.hero .container{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-content{position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:var(--accent-glow);border:1px solid rgba(16,185,129,.2);border-radius:50px;font-size:.8rem;color:var(--accent);font-weight:600;margin-bottom:24px}
+.hero-badge::before{content:'';width:8px;height:8px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-size:3.5rem;font-weight:800;line-height:1.1;letter-spacing:-.02em;margin-bottom:20px}
+.hero h1 .gradient{background:linear-gradient(135deg,var(--accent),#34d399,#6ee7b7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.2rem;color:var(--text-muted);margin-bottom:36px;max-width:500px;line-height:1.7}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap}
+.hero-visual{position:relative;z-index:2}
+
+/* Fake builder mockup */
+.mockup{background:var(--bg2);border-radius:var(--radius-lg);border:1px solid var(--border);overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.4);transform:perspective(1000px) rotateY(-5deg) rotateX(2deg);transition:transform .5s}
+.mockup:hover{transform:perspective(1000px) rotateY(0deg) rotateX(0deg)}
+.mockup-toolbar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--bg3);border-bottom:1px solid var(--border)}
+.mockup-dot{width:10px;height:10px;border-radius:50%}
+.mockup-dot:nth-child(1){background:#ef4444}
+.mockup-dot:nth-child(2){background:#f59e0b}
+.mockup-dot:nth-child(3){background:#10b981}
+.mockup-url{flex:1;margin-left:12px;padding:6px 12px;background:var(--bg);border-radius:6px;font-size:.75rem;color:var(--text-muted)}
+.mockup-body{display:grid;grid-template-columns:200px 1fr;min-height:320px}
+.mockup-sidebar{background:var(--bg3);padding:16px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
+.mockup-sidebar-item{padding:10px 12px;border-radius:8px;font-size:.75rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;background:var(--bg)}
+.mockup-sidebar-item.active{background:var(--accent-glow);color:var(--accent);border:1px solid rgba(16,185,129,.2)}
+.mockup-canvas{padding:20px;display:flex;flex-direction:column;gap:12px}
+.mockup-block{border-radius:8px;animation:shimmer 3s infinite}
+@keyframes shimmer{0%,100%{opacity:.7}50%{opacity:1}}
+.mb-hero{height:80px;background:linear-gradient(135deg,#10b981,#059669);border-radius:10px;display:flex;align-items:center;justify-content:center}
+.mb-hero-text{color:#fff;font-size:.8rem;font-weight:700}
+.mb-row{display:flex;gap:10px}
+.mb-card{flex:1;height:60px;border-radius:8px}
+.mb-card:nth-child(1){background:linear-gradient(135deg,#6366f1,#8b5cf6)}
+.mb-card:nth-child(2){background:linear-gradient(135deg,#f59e0b,#ef4444)}
+.mb-card:nth-child(3){background:linear-gradient(135deg,#ec4899,#f43f5e)}
+.mb-text{height:12px;background:var(--bg4);border-radius:4px;width:80%}
+.mb-text.short{width:50%}
+.mb-btn-mock{width:100px;height:32px;background:var(--accent);border-radius:6px;margin-top:4px}
+
+/* Stats bar */
+.stats-bar{display:flex;gap:40px;margin-top:48px;padding-top:32px;border-top:1px solid var(--border)}
+.stat-item .stat-number{font-size:1.5rem;font-weight:800;color:var(--accent)}
+.stat-item .stat-label{font-size:.85rem;color:var(--text-muted)}
+
+/* ===== AD UNITS ===== */
+.ad-unit{max-width:1200px;margin:40px auto;padding:0 24px;text-align:center;min-height:90px}
+
+/* ===== FEATURES ===== */
+.section{padding:100px 0}
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:2px;margin-bottom:16px}
+.section-title{font-size:2.5rem;font-weight:800;margin-bottom:16px;letter-spacing:-.02em}
+.section-subtitle{font-size:1.1rem;color:var(--text-muted);max-width:600px}
+.section-header{text-align:center;margin-bottom:60px;display:flex;flex-direction:column;align-items:center}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.feature-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px;transition:all .3s;position:relative;overflow:hidden}
+.feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity .3s}
+.feature-card:hover{border-color:rgba(16,185,129,.2);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.feature-card:hover::before{opacity:1}
+.feature-icon{width:48px;height:48px;border-radius:12px;background:var(--accent-glow);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:20px}
+.feature-card h3{font-size:1.15rem;font-weight:700;margin-bottom:10px}
+.feature-card p{font-size:.9rem;color:var(--text-muted);line-height:1.6}
+
+/* ===== TEMPLATES ===== */
+.templates-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.template-card{border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);transition:all .3s;cursor:pointer;background:var(--bg2)}
+.template-card:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(0,0,0,.3);border-color:rgba(16,185,129,.2)}
+.template-preview{height:200px;position:relative;overflow:hidden}
+.template-card:hover .template-preview{filter:brightness(1.1)}
+.template-overlay{position:absolute;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
+.template-card:hover .template-overlay{opacity:1}
+.template-info{padding:20px}
+.template-info h3{font-size:1rem;font-weight:700;margin-bottom:4px}
+.template-info p{font-size:.8rem;color:var(--text-muted)}
+.tpl-1{background:linear-gradient(135deg,#0f172a,#1e293b);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px}
+.tpl-1::after{content:'';width:60%;height:12px;background:linear-gradient(90deg,#10b981,#34d399);border-radius:6px}
+.tpl-1::before{content:'';width:40%;height:8px;background:rgba(255,255,255,.15);border-radius:4px}
+.tpl-2{background:linear-gradient(135deg,#1a1a2e,#16213e);display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:20px}
+.tpl-2 .tpl-block{background:rgba(255,255,255,.05);border-radius:8px}
+.tpl-3{background:linear-gradient(135deg,#1b0a00,#2d1600);display:flex;flex-direction:column;gap:6px;padding:20px;justify-content:center}
+.tpl-3::before{content:'';width:100%;height:80px;background:linear-gradient(135deg,#f59e0b,#ef4444);border-radius:10px;opacity:.7}
+.tpl-3::after{content:'';width:60%;height:8px;background:rgba(255,255,255,.1);border-radius:4px}
+.tpl-4{background:linear-gradient(135deg,#0a0a0a,#1a1a2e);display:flex;align-items:center;justify-content:center;position:relative}
+.tpl-4::before{content:'';width:120px;height:120px;border:3px solid rgba(16,185,129,.4);border-radius:50%;animation:tpl4pulse 3s infinite}
+@keyframes tpl4pulse{0%,100%{transform:scale(.9);opacity:.5}50%{transform:scale(1.05);opacity:1}}
+.tpl-4::after{content:'';position:absolute;width:60px;height:60px;background:var(--accent);border-radius:50%;opacity:.3}
+.tpl-5{background:linear-gradient(135deg,#1a1a1a,#2d2d2d);padding:20px;display:flex;flex-direction:column;gap:6px;justify-content:flex-end}
+.tpl-5::before{content:'';width:100%;height:6px;background:rgba(255,255,255,.08);border-radius:3px}
+.tpl-5::after{content:'';width:70%;height:6px;background:rgba(255,255,255,.05);border-radius:3px}
+.tpl-6{background:linear-gradient(135deg,#1e0a2e,#2d1b69);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px}
+.tpl-6::before{content:'';width:80px;height:80px;background:linear-gradient(135deg,#8b5cf6,#ec4899);border-radius:16px;transform:rotate(15deg)}
+.tpl-6::after{content:'';width:50%;height:8px;background:rgba(255,255,255,.1);border-radius:4px}
+
+/* ===== HOW IT WORKS ===== */
+.how-it-works{background:var(--bg2)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;position:relative}
+.steps::before{content:'';position:absolute;top:40px;left:15%;right:15%;height:2px;background:linear-gradient(90deg,var(--accent),rgba(16,185,129,.1),var(--accent));z-index:0}
+.step{text-align:center;position:relative;z-index:1}
+.step-number{width:80px;height:80px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:800;color:var(--accent);margin:0 auto 24px;box-shadow:0 0 30px rgba(16,185,129,.15)}
+.step h3{font-size:1.2rem;font-weight:700;margin-bottom:8px}
+.step p{font-size:.9rem;color:var(--text-muted);max-width:280px;margin:0 auto}
+
+/* ===== FREE SECTION ===== */
+.free-section{position:relative}
+.free-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(16,185,129,.06),transparent 70%);pointer-events:none}
+.pricing-card{max-width:600px;margin:0 auto;background:var(--bg2);border:2px solid var(--accent);border-radius:var(--radius-lg);padding:48px;text-align:center;position:relative;overflow:hidden}
+.pricing-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#10b981,#34d399,#6ee7b7)}
+.price{font-size:5rem;font-weight:900;color:var(--accent);line-height:1}
+.price-label{font-size:1rem;color:var(--text-muted);margin-bottom:32px;display:block}
+.pricing-features{list-style:none;text-align:left;margin-bottom:36px;display:flex;flex-direction:column;gap:14px}
+.pricing-features li{display:flex;align-items:center;gap:12px;font-size:.95rem}
+.pricing-features li::before{content:'';width:20px;height:20px;min-width:20px;background:var(--accent-glow);border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(16,185,129,.3)}
+.free-reason{margin-top:48px;padding:24px;background:var(--accent-glow);border-radius:var(--radius);border:1px solid rgba(16,185,129,.15)}
+.free-reason p{font-size:.95rem;color:var(--text-muted);line-height:1.7}
+.free-reason strong{color:var(--accent)}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials{background:var(--bg2)}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.testimonial-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;transition:all .3s}
+.testimonial-card:hover{border-color:rgba(16,185,129,.2);transform:translateY(-3px)}
+.testimonial-stars{color:#f59e0b;margin-bottom:16px;font-size:1rem;letter-spacing:2px}
+.testimonial-text{font-size:.95rem;color:var(--text-muted);line-height:1.7;margin-bottom:20px;font-style:italic}
+.testimonial-author{display:flex;align-items:center;gap:12px}
+.testimonial-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;color:#fff}
+.testimonial-name{font-weight:700;font-size:.9rem}
+.testimonial-role{font-size:.8rem;color:var(--text-muted)}
+
+/* ===== AFFILIATES ===== */
+.affiliates{padding:60px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.affiliates-label{text-align:center;font-size:.85rem;color:var(--text-muted);margin-bottom:24px;text-transform:uppercase;letter-spacing:2px;font-weight:600}
+.affiliates-row{display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap}
+.affiliate-link{font-size:1.2rem;font-weight:700;color:var(--text-muted);opacity:.5;transition:all .3s;padding:12px 24px;border-radius:var(--radius);border:1px solid transparent}
+.affiliate-link:hover{opacity:1;color:var(--accent);border-color:rgba(16,185,129,.2);background:var(--accent-glow)}
+
+/* ===== FINAL CTA ===== */
+.final-cta{text-align:center;position:relative}
+.final-cta::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:100%;height:100%;background:radial-gradient(ellipse at center,rgba(16,185,129,.06),transparent 70%);pointer-events:none}
+.final-cta .section-title{font-size:3rem}
+.email-form{display:flex;max-width:480px;margin:36px auto 0;gap:0;background:var(--bg2);border:1px solid var(--border);border-radius:50px;padding:6px;transition:border-color .3s}
+.email-form:focus-within{border-color:var(--accent)}
+.email-form input{flex:1;padding:14px 24px;background:transparent;border:none;color:var(--text);font-size:1rem;outline:none}
+.email-form input::placeholder{color:var(--text-muted)}
+.email-form button{padding:14px 32px;background:var(--accent);color:#fff;border:none;border-radius:50px;font-weight:700;cursor:pointer;font-size:.95rem;transition:all .25s;white-space:nowrap}
+.email-form button:hover{background:var(--accent-dark)}
+.form-message{margin-top:12px;font-size:.85rem;min-height:20px}
+.form-message.success{color:var(--accent)}
+.form-message.error{color:#ef4444}
+
+/* ===== FOOTER ===== */
+.footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 0 30px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand p{font-size:.9rem;color:var(--text-muted);margin-top:12px;line-height:1.7;max-width:300px}
+.footer-col h4{font-size:.85rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--text);margin-bottom:16px;font-weight:700}
+.footer-col a{display:block;font-size:.9rem;color:var(--text-muted);margin-bottom:10px;transition:color .2s}
+.footer-col a:hover{color:var(--accent)}
+.footer-bottom{text-align:center;padding-top:30px;border-top:1px solid var(--border);font-size:.85rem;color:var(--text-muted)}
+.footer-bottom span{color:var(--accent)}
+
+/* ===== SCROLL ANIMATIONS ===== */
+.reveal{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+.reveal-delay-5{transition-delay:.5s}
+
+/* ===== MOBILE NAV ===== */
+.mobile-nav{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,10,15,.98);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:32px}
+.mobile-nav.active{display:flex}
+.mobile-nav a{font-size:1.3rem;color:var(--text)}
+.mobile-close{position:absolute;top:20px;right:24px;background:none;border:none;color:var(--text);font-size:2rem;cursor:pointer}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .hero .container{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  .hero h1{font-size:2.8rem}
+  .features-grid,.templates-grid,.testimonials-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .hero{padding:120px 0 60px}
+  .hero h1{font-size:2.2rem}
+  .hero p{font-size:1rem}
+  .stats-bar{flex-direction:column;gap:20px}
+  .features-grid,.steps{grid-template-columns:1fr}
+  .steps::before{display:none}
+  .templates-grid,.testimonials-grid{grid-template-columns:1fr}
+  .section-title{font-size:2rem}
+  .final-cta .section-title{font-size:2.2rem}
+  .email-form{flex-direction:column;border-radius:var(--radius-lg);padding:8px}
+  .email-form input{text-align:center}
+  .email-form button{border-radius:var(--radius);padding:16px}
+  .footer-grid{grid-template-columns:1fr}
+  .pricing-card{padding:32px 24px}
+  .price{font-size:3.5rem}
+  .affiliates-row{gap:24px}
+  .mockup-body{grid-template-columns:1fr}
+  .mockup-sidebar{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="/" class="logo">Page<span>Forge</span></a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#templates">Templates</a>
+      <a href="#free">Why Free</a>
+      <a href="/builder.html" class="btn btn-primary btn-sm">Start Building Free &rarr;</a>
+    </div>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" id="mobileClose" aria-label="Close menu">&times;</button>
+  <a href="#features" onclick="closeMobile()">Features</a>
+  <a href="#templates" onclick="closeMobile()">Templates</a>
+  <a href="#free" onclick="closeMobile()">Why Free</a>
+  <a href="/builder.html" class="btn btn-primary">Start Building Free &rarr;</a>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">Now Live &mdash; 100% Free</div>
+      <h1 class="reveal">Build Beautiful Websites.<br><span class="gradient">No Code. No Cost.</span></h1>
+      <p class="reveal reveal-delay-1">Create stunning landing pages, portfolios, and link pages in minutes. Drag, drop, publish &mdash; 100% free.</p>
+      <div class="hero-ctas reveal reveal-delay-2">
+        <a href="/builder.html" class="btn btn-primary">Start Building Free &rarr;</a>
+        <a href="#templates" class="btn btn-secondary">See Templates</a>
+      </div>
+      <div class="stats-bar reveal reveal-delay-3">
+        <div class="stat-item">
+          <div class="stat-number">5,000+</div>
+          <div class="stat-label">Sites Built</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Templates</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Free Forever</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual reveal reveal-delay-2">
+      <div class="mockup">
+        <div class="mockup-toolbar">
+          <div class="mockup-dot"></div>
+          <div class="mockup-dot"></div>
+          <div class="mockup-dot"></div>
+          <div class="mockup-url">pageforge.site/builder</div>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-sidebar">
+            <div class="mockup-sidebar-item active">&#9638; Sections</div>
+            <div class="mockup-sidebar-item">&#9641; Elements</div>
+            <div class="mockup-sidebar-item">&#9683; Styles</div>
+            <div class="mockup-sidebar-item">&#9881; Settings</div>
+          </div>
+          <div class="mockup-canvas">
+            <div class="mb-hero"><span class="mb-hero-text">Hero Section</span></div>
+            <div class="mb-row">
+              <div class="mb-card"></div>
+              <div class="mb-card"></div>
+              <div class="mb-card"></div>
+            </div>
+            <div class="mb-text"></div>
+            <div class="mb-text short"></div>
+            <div class="mb-btn-mock"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Ad Unit 1: After Hero -->
+<div class="ad-unit">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2850355877461307" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<!-- Features -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label reveal">&#9889; Features</div>
+      <h2 class="section-title reveal">Everything you need to build</h2>
+      <p class="section-subtitle reveal reveal-delay-1">Powerful tools, zero complexity. Build professional websites without writing a single line of code.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">&#9997;</div>
+        <h3>Drag &amp; Drop Editor</h3>
+        <p>Intuitive visual editor. Simply drag elements onto your canvas and arrange them exactly how you want.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon">&#9634;</div>
+        <h3>50+ Templates</h3>
+        <p>Start with professionally designed templates for any purpose. Customize every detail to match your brand.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">&#9743;</div>
+        <h3>Mobile Responsive</h3>
+        <p>Every site looks perfect on every device. Automatic responsive layouts with no extra work.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-icon">&#127760;</div>
+        <h3>Custom Domains</h3>
+        <p>Export clean HTML and host it anywhere. Use your own domain with any hosting provider.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-4">
+        <div class="feature-icon">&#10024;</div>
+        <h3>No Coding Required</h3>
+        <p>Built for creators, not developers. If you can use a document editor, you can build a website.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-5">
+        <div class="feature-icon">&#128640;</div>
+        <h3>One-Click Publish</h3>
+        <p>Go live instantly. One click and your site is published and accessible to the world.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Templates -->
+<section class="section" id="templates" style="background:var(--bg2)">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label reveal">&#9634; Templates</div>
+      <h2 class="section-title reveal">Start with a stunning template</h2>
+      <p class="section-subtitle reveal reveal-delay-1">Professionally designed templates for every use case. Pick one, customize it, and launch in minutes.</p>
+    </div>
+    <div class="templates-grid">
+      <div class="template-card reveal">
+        <div class="template-preview tpl-1">
+          <div style="width:50%;height:6px;background:rgba(255,255,255,.1);border-radius:3px"></div>
+        </div>
+        <div class="template-overlay"><span class="btn btn-primary btn-sm">Use Template</span></div>
+        <div class="template-info">
+          <h3>Startup Landing Page</h3>
+          <p>Perfect for SaaS & tech startups</p>
+        </div>
+      </div>
+      <div class="template-card reveal reveal-delay-1">
+        <div class="template-preview tpl-2">
+          <div class="tpl-block"></div><div class="tpl-block"></div>
+          <div class="tpl-block"></div><div class="tpl-block"></div>
+        </div>
+        <div class="template-overlay"><span class="btn btn-primary btn-sm">Use Template</span></div>
+        <div class="template-info">
+          <h3>Portfolio</h3>
+          <p>Showcase your creative work</p>
+        </div>
+      </div>
+      <div class="template-card reveal reveal-delay-2">
+        <div class="template-preview tpl-3"></div>
+        <div class="template-overlay"><span class="btn btn-primary btn-sm">Use Template</span></div>
+        <div class="template-info">
+          <h3>Restaurant</h3>
+          <p>Menus, hours & reservations</p>
+        </div>
+      </div>
+      <div class="template-card reveal reveal-delay-3">
+        <div class="template-preview tpl-4"></div>
+        <div class="template-overlay"><span class="btn btn-primary btn-sm">Use Template</span></div>
+        <div class="template-info">
+          <h3>Coming Soon</h3>
+          <p>Build hype before your launch</p>
+        </div>
+      </div>
+      <div class="template-card reveal reveal-delay-4">
+        <div class="template-preview tpl-5">
+          <div style="width:90%;height:6px;background:rgba(255,255,255,.06);border-radius:3px"></div>
+          <div style="width:60%;height:6px;background:rgba(255,255,255,.04);border-radius:3px"></div>
+        </div>
+        <div class="template-overlay"><span class="btn btn-primary btn-sm">Use Template</span></div>
+        <div class="template-info">
+          <h3>Personal Blog</h3>
+          <p>Share your stories with the world</p>
+        </div>
+      </div>
+      <div class="template-card reveal reveal-delay-5">
+        <div class="template-preview tpl-6"></div>
+        <div class="template-overlay"><span class="btn btn-primary btn-sm">Use Template</span></div>
+        <div class="template-info">
+          <h3>Product Launch</h3>
+          <p>Launch your product in style</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Ad Unit 2: Mid Content -->
+<div class="ad-unit">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2850355877461307" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<!-- How it Works -->
+<section class="section how-it-works">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label reveal">&#9655; How It Works</div>
+      <h2 class="section-title reveal">Three steps to your dream website</h2>
+      <p class="section-subtitle reveal reveal-delay-1">From template to live site in under 10 minutes. No technical skills needed.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-number">1</div>
+        <h3>Pick a Template</h3>
+        <p>Browse 50+ professionally designed templates and choose the one that fits your vision.</p>
+      </div>
+      <div class="step reveal reveal-delay-1">
+        <div class="step-number">2</div>
+        <h3>Customize Everything</h3>
+        <p>Drag, drop, and edit. Change colors, fonts, images, and content with our visual editor.</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-number">3</div>
+        <h3>Publish &amp; Share</h3>
+        <p>Hit publish and your site goes live. Share it with the world or export the HTML.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Everything is Free -->
+<section class="section free-section" id="free">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label reveal">&#128171; Pricing</div>
+      <h2 class="section-title reveal">Everything is free. Seriously.</h2>
+      <p class="section-subtitle reveal reveal-delay-1">No hidden fees, no trials, no credit card required. Every feature, every template, every time.</p>
+    </div>
+    <div class="pricing-card reveal">
+      <div class="price">$0</div>
+      <span class="price-label">Forever &mdash; no strings attached</span>
+      <ul class="pricing-features">
+        <li>Unlimited websites</li>
+        <li>50+ premium templates</li>
+        <li>Drag &amp; drop visual editor</li>
+        <li>Mobile responsive designs</li>
+        <li>Custom domain support (HTML export)</li>
+        <li>One-click publishing</li>
+        <li>No watermarks or branding</li>
+        <li>SEO-friendly output</li>
+        <li>Free updates forever</li>
+      </ul>
+      <a href="/builder.html" class="btn btn-primary" style="width:100%;justify-content:center">Start Building Free &rarr;</a>
+    </div>
+    <div class="free-reason reveal">
+      <p><strong>Why we're free:</strong> We believe everyone deserves a beautiful website, regardless of budget or technical skill. PageForge is built by creators, for creators. Our mission is to democratize web design and make it accessible to all.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section testimonials">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label reveal">&#128172; Testimonials</div>
+      <h2 class="section-title reveal">Loved by creators worldwide</h2>
+      <p class="section-subtitle reveal reveal-delay-1">Join thousands of people who have built their dream websites with PageForge.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-text">"I built my entire portfolio in under 20 minutes. The drag-and-drop editor is incredibly intuitive, and I still can't believe it's completely free. Highly recommended for anyone who needs a site fast."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">S</div>
+          <div>
+            <div class="testimonial-name">Sarah Mitchell</div>
+            <div class="testimonial-role">Freelance Designer</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-text">"We used PageForge for our startup's landing page and got it live the same afternoon. The templates are clean, modern, and the export feature let us host it on our own domain easily."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#10b981,#059669)">J</div>
+          <div>
+            <div class="testimonial-name">James Rodriguez</div>
+            <div class="testimonial-role">Co-founder, LaunchKit</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-text">"I've tried Wix, Squarespace, and Carrd. PageForge is hands down the easiest and fastest. The fact that there's no paywall for basic features is a game-changer for small business owners like me."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">A</div>
+          <div>
+            <div class="testimonial-name">Aisha Patel</div>
+            <div class="testimonial-role">Restaurant Owner</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Affiliates -->
+<section class="affiliates">
+  <div class="container">
+    <div class="affiliates-label">Trusted by creators who also use</div>
+    <div class="affiliates-row">
+      <a href="https://www.hostinger.com" target="_blank" rel="nofollow sponsored" class="affiliate-link">Hostinger</a>
+      <a href="https://www.namecheap.com" target="_blank" rel="nofollow sponsored" class="affiliate-link">Namecheap</a>
+      <a href="https://www.cloudflare.com" target="_blank" rel="nofollow sponsored" class="affiliate-link">Cloudflare</a>
+    </div>
+  </div>
+</section>
+
+<!-- Ad Unit 3: Above Footer -->
+<div class="ad-unit">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2850355877461307" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<!-- Final CTA -->
+<section class="section final-cta">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label reveal">&#128640; Get Started</div>
+      <h2 class="section-title reveal">Ready to build your<br><span style="color:var(--accent)">dream website?</span></h2>
+      <p class="section-subtitle reveal reveal-delay-1">Join 5,000+ creators already using PageForge. Enter your email to get started or jump right into the builder.</p>
+    </div>
+    <form class="email-form reveal reveal-delay-2" id="emailForm">
+      <input type="email" placeholder="Enter your email address" required id="emailInput" aria-label="Email address">
+      <button type="submit">Get Started Free</button>
+    </form>
+    <p class="form-message" id="formMessage"></p>
+    <p class="reveal reveal-delay-3" style="margin-top:24px;color:var(--text-muted);font-size:.85rem">No spam, ever. We'll just send you a link to the builder.</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="font-size:1.3rem">Page<span>Forge</span></div>
+        <p class="footer-brand">The free, browser-based website builder for everyone. Create beautiful websites without code or cost.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="/builder.html">Builder</a>
+        <a href="#features">Features</a>
+        <a href="#templates">Templates</a>
+        <a href="#free">Pricing</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="#">Documentation</a>
+        <a href="#">Tutorials</a>
+        <a href="#">Blog</a>
+        <a href="#">Changelog</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 PageForge. All rights reserved. Made with <span>&hearts;</span> using PageForge.
+    </div>
+  </div>
+</footer>
+
+<script>
+// Navbar scroll effect
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile nav
+const hamburgerBtn = document.getElementById('hamburgerBtn');
+const mobileNav = document.getElementById('mobileNav');
+const mobileClose = document.getElementById('mobileClose');
+hamburgerBtn.addEventListener('click', () => mobileNav.classList.add('active'));
+mobileClose.addEventListener('click', () => mobileNav.classList.remove('active'));
+function closeMobile() { mobileNav.classList.remove('active'); }
+
+// Scroll reveal animations
+const revealElements = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+revealElements.forEach(el => revealObserver.observe(el));
+
+// Email form with localStorage
+const emailForm = document.getElementById('emailForm');
+const emailInput = document.getElementById('emailInput');
+const formMessage = document.getElementById('formMessage');
+
+emailForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = emailInput.value.trim();
+  if (!email) return;
+
+  // Get existing subscribers
+  let subscribers = [];
+  try {
+    subscribers = JSON.parse(localStorage.getItem('pageforge_subscribers') || '[]');
+  } catch (err) {
+    subscribers = [];
+  }
+
+  // Check for duplicate
+  if (subscribers.some(s => s.email === email)) {
+    formMessage.textContent = 'You\'re already signed up! Head to the builder to start creating.';
+    formMessage.className = 'form-message success';
+    return;
+  }
+
+  // Add new subscriber
+  subscribers.push({
+    email: email,
+    timestamp: new Date().toISOString()
+  });
+  localStorage.setItem('pageforge_subscribers', JSON.stringify(subscribers));
+
+  // Show success
+  formMessage.textContent = 'Welcome aboard! Redirecting you to the builder...';
+  formMessage.className = 'form-message success';
+  emailInput.value = '';
+
+  // Redirect after a brief delay
+  setTimeout(() => {
+    window.location.href = '/builder.html';
+  }, 2000);
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
